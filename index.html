@@ -22,7 +22,7 @@ h1,h2,h3{font-family:var(--d);line-height:1.12}
 /* top bar */
 .top{background:linear-gradient(90deg,var(--orange),var(--amber));color:#2a1500;font-weight:700;font-size:.85rem;overflow:hidden;white-space:nowrap}
 .top div{display:inline-block;padding:9px 0;animation:mq 28s linear infinite}
-.top span{margin:0 28px}
+.top span{margin:0 28px}.top:hover div{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* header */
@@ -44,7 +44,7 @@ h1,h2,h3{font-family:var(--d);line-height:1.12}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;font:700 1rem var(--b);padding:15px 28px;border-radius:99px;border:0;cursor:pointer;transition:.25s}
 .btn:hover{transform:translateY(-3px)}
-.b-or{background:linear-gradient(135deg,var(--orange),#ff9442);color:#fff;box-shadow:0 12px 26px rgba(255,107,26,.4)}
+.b-or{background:linear-gradient(135deg,#e24f08,#f27a2c);color:#fff;box-shadow:0 12px 26px rgba(255,107,26,.4)}
 .b-gl{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
 .b-nv{background:var(--navy);color:#fff}
 
@@ -76,7 +76,7 @@ h1,h2,h3{font-family:var(--d);line-height:1.12}
 /* usp */
 .usp{margin-top:-56px;position:relative;z-index:2}
 .usp .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.usp div{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:22px;display:flex;gap:14px;align-items:center}
+.usp .wrap>div{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:22px;display:flex;gap:14px;align-items:center}
 .usp em{font-style:normal;font-size:1.6rem;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--ice);flex:none}
 .usp b{display:block;font-family:var(--d);font-size:.98rem}.usp span{font-size:.84rem;color:var(--mute);line-height:1.35;display:block}
 
@@ -192,16 +192,62 @@ fieldset{border:0;padding:0}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-t
 @media(max-width:960px){.links{display:none}.hero .wrap,.cust .wrap{grid-template-columns:1fr}.usp .wrap,.sg{grid-template-columns:1fr 1fr}.duo,.act,.fg{grid-template-columns:1fr}.stage{max-width:400px}.search{max-width:none}}
 @media(max-width:560px){.usp .wrap,.sg{grid-template-columns:1fr}.two{grid-template-columns:1fr}.logo small,.cartbtn span{display:none}.ban img{width:36%}.head .wrap{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* mobile menu */
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #dde5f4;background:#fff;cursor:pointer;font-size:1.2rem;place-items:center}
+@media(max-width:960px){
+ .menu{display:grid;order:5}
+ .cartbtn{margin-left:auto}
+ .head .links{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #e3e9f5;box-shadow:var(--sh2);flex-direction:column;gap:0;padding:8px clamp(16px,4vw,32px) 16px}
+ .head.mo .links{display:flex}
+ .head .links a{padding:14px 4px;border-bottom:1px solid #eef2fa;font-size:1rem;color:var(--ink)}
+ .head .search{order:9;flex-basis:100%;margin:0 0 12px}
+ .head .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:0}
+}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev figure{margin:0;background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--sh);display:grid;gap:16px;align-content:space-between}
+.rev .st{color:var(--amber);letter-spacing:.15em;font-size:1.05rem}
+.rev blockquote{margin:0;font-size:1rem;color:var(--ink)}
+.rev figcaption{font-size:.88rem;color:var(--mute)}.rev figcaption b{display:block;color:var(--navy);font-family:var(--d)}
+.who{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.who span{background:#fff;border:1.5px solid #dde5f4;border-radius:99px;padding:8px 18px;font-weight:700;font-size:.88rem;color:var(--mute)}
+
+/* faq */
+.faq{max-width:820px;margin:auto;display:grid;gap:12px}
+.faq details{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;font:700 1.02rem var(--d);padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--orange);transition:transform .25s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--mute);max-width:64ch}
+
+/* floating */
+.wafab{position:fixed;right:18px;bottom:18px;z-index:35;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 12px 26px rgba(37,211,102,.5);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.totop{position:fixed;right:24px;bottom:88px;z-index:35;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--sh2);opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.toast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,30px);background:var(--navy);color:#fff;font-weight:700;padding:13px 22px;border-radius:99px;box-shadow:var(--sh2);opacity:0;pointer-events:none;transition:.3s;display:flex;gap:14px;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast button{background:var(--amber);color:var(--navy);border:0;border-radius:99px;padding:6px 14px;font:800 .85rem var(--b);cursor:pointer}
+.cartbtn.bump b{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.5)}}
+.bulk{font-size:.8rem;font-weight:700;color:var(--orange)}
+.card .im.nf{min-height:180px}
+@media(max-width:960px){.rev{grid-template-columns:1fr}}
+@media(max-width:560px){.toast{width:calc(100% - 32px);justify-content:space-between}.totop{right:20px}}
 </style>
 </head>
 <body>
 <div class="top"><div id="mq"></div></div>
 
-<header class="head"><div class="wrap">
+<header class="head" id="hd"><div class="wrap">
   <a class="logo" href="#top"><i></i><div>Cherian Enterprises<small>VCR TAPES SINCE 1989</small></div></a>
   <label class="search"><span class="sr">Search categories</span><input id="q" type="search" placeholder="Search tapes, labels, glue guns..."></label>
-  <nav class="links"><a href="#cats">Categories</a><a href="#custom">Custom tape</a><a href="#contact">Contact</a></nav>
+  <nav class="links" id="nav"><a href="#catsec">Categories</a><a href="#custom">Custom tape</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <button class="cartbtn" id="cartBtn" aria-label="Open cart">&#128722; <span>Cart</span> <b id="cc">0</b></button>
+  <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
 </div></header>
 
 <section class="hero" id="top">
@@ -274,6 +320,23 @@ fieldset{border:0;padding:0}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-t
   <a class="rv" href="https://cherianenterprises.com/collections"><em>&#128214;</em><h3>Browse our catalogue</h3><p>Explore all products, sizes and other items.</p><b>View catalogue</b></a>
 </div></section>
 
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+  <div class="head2 rv"><h2>What our customers say</h2><p>Retailers, sellers and offices who reorder from us.</p></div>
+  <div class="rev" id="rev"></div>
+  <div class="who rv"><span>Retailers</span><span>Wholesalers</span><span>E-commerce sellers</span><span>Manufacturers</span><span>Offices</span></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="head2 rv"><h2>Quick answers</h2><p>Still unsure? Message us on WhatsApp.</p></div>
+  <div class="faq">
+    <details><summary>Do you give a GST invoice?</summary><p>Yes. Every order comes with a GST invoice, and bulk and wholesale orders are supported.</p></details>
+    <details><summary>Can I get my logo printed on tape?</summary><p>Yes. Design the strip in the builder above and send us the brief on WhatsApp. We confirm the final print with you before we produce it.</p></details>
+    <details><summary>How is shipping charged?</summary><p>We deliver across India. Shipping is added at checkout based on your location.</p></details>
+    <details><summary>What if I need a size that is not listed?</summary><p>Choose "Other" in the tape size field or message us. We make tapes in many sizes and lengths.</p></details>
+    <details><summary>When can I reach you?</summary><p>Monday to Saturday, 10:30 AM to 6:00 PM, on +91 89287 18023.</p></details>
+  </div>
+</div></section>
+
 <section class="sec stats"><div class="wrap">
   <h2>Built on experience. Trusted for quality.</h2>
   <p class="sp">Supporting retailers, wholesalers, manufacturers, offices, e-commerce sellers and everyday customers since 1989.</p>
@@ -300,6 +363,9 @@ fieldset{border:0;padding:0}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-t
   <p class="copy">Copyright 2026 cherianenterprises.com. All rights reserved. Payments: Visa, Mastercard, RuPay, American Express, Maestro, Paytm, UPI.</p>
 </div></footer>
 
+<a class="wafab" href="https://wa.me/918928718023" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">&#128172;</a>
+<button class="totop" id="totop" aria-label="Back to top">&#8593;</button>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tm"></span><button id="tv" type="button">View cart</button></div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart">
   <div class="dh"><h2>Your cart</h2><button id="cx">Close</button></div>
@@ -330,7 +396,7 @@ function rc(){const t=$('#q').value.trim().toLowerCase();
  $('#cats').innerHTML=l.map(c=>`<li><a href="${B}${c[1]}"><i style="--g:linear-gradient(135deg,${c[4]},${c[5]});--s:${c[5]}66">${c[2]}</i>${c[0]}</a></li>`).join('');
  $('#none').hidden=l.length>0}
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x==b));rc()};
-$('#q').addEventListener('input',()=>{rc();if($('#q').value)$('#catsec').scrollIntoView({behavior:'smooth'})});rc();
+let jumped=false;$('#q').addEventListener('input',()=>{rc();const v=$('#q').value;if(v&&!jumped){jumped=true;$('#catsec').scrollIntoView({behavior:'smooth'})}if(!v)jumped=false});rc();
 
 /* products + cart */
 const I='https://cherianenterprises.com/cdn/shop/files/';
@@ -341,7 +407,7 @@ const P=[
 {id:4,n:'VCR 3 x 5 Direct Thermal Label, 75mm x 125mm',m:'400 labels per roll, 1 inch core',p:157,i:'75mm_x_125_mm.jpg?v=1788937705&width=533',u:'vcr-3-x-5-direct-thermal-label-sticker-3-x-5-inches-75mm-x-125mm-400-labels-per-roll-pack-of-1-roll-white-self-adhesive-sticker-for-printing-ecommerce-shipping-labels-1-inch-core'},
 {id:5,n:'VCR 2.5 x 1.5 Thermal Barcode Label, 60mm x 40mm',m:'500 labels per roll, 1 inch core',p:81,i:'60_mm_x_40_mm_Image_01.jpg?v=1788938233&width=533',u:'vcr-2-5-x-1-5-direct-thermal-barcode-label-sticker-2-5-x-1-5-inches-60mm-x-40mm-500-labels-per-roll-pack-of-1-roll-white-self-adhesive-sticker-for-printing-barcoding-labels-1-inch-core'}];
 const rs=n=>'Rs. '+n.toFixed(2);
-$('#grid').innerHTML=P.map(p=>`<article class="card rv"><a class="im" href="https://cherianenterprises.com/products/${p.u}"><span class="stock">In stock</span><img src="${I}${p.i}" alt="${p.n}" loading="lazy"></a><div class="cb"><h3>${p.n}</h3><small>${p.m}</small><p class="pr">${rs(p.p)}</p><button data-add="${p.id}">Add to cart</button></div></article>`).join('');
+$('#grid').innerHTML=P.map(p=>`<article class="card rv"><a class="im" href="https://cherianenterprises.com/products/${p.u}"><span class="stock">In stock</span><img src="${I}${p.i}" alt="${p.n}" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('nf')"></a><div class="cb"><h3>${p.n}</h3><small>${p.m}</small><p class="pr">${rs(p.p)}</p><a class="bulk" href="https://wa.me/918928718023" target="_blank" rel="noopener">Bulk price on WhatsApp</a><button data-add="${p.id}">Add to cart</button></div></article>`).join('');
 let cart={};try{cart=JSON.parse(sessionStorage.getItem('c')||'{}')}catch(e){}
 const sv=()=>{try{sessionStorage.setItem('c',JSON.stringify(cart))}catch(e){}};
 function rcart(){const it=Object.entries(cart).map(([i,q])=>({p:P.find(x=>x.id==i),q})).filter(x=>x.p);
@@ -349,7 +415,7 @@ function rcart(){const it=Object.entries(cart).map(([i,q])=>({p:P.find(x=>x.id==
  $('#cl').innerHTML=it.length?it.map(({p,q})=>`<li><img src="${I}${p.i}" alt=""><div><p>${p.n}</p><div class="q"><button data-dec="${p.id}" aria-label="Decrease">-</button>${q}<button data-inc="${p.id}" aria-label="Increase">+</button></div></div><b>${rs(p.p*q)}</b></li>`).join(''):'<li class="em">Your cart is empty. Add a label roll or browse the categories to start.</li>'}
 function dr(o){$('#drawer').classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o);$('#scrim').hidden=!o;if(o)$('#cx').focus()}
 document.addEventListener('click',e=>{const t=e.target;
- if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;sv();rcart();t.textContent='Added';t.classList.add('ok');setTimeout(()=>{t.textContent='Add to cart';t.classList.remove('ok')},1200)}
+ if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;sv();rcart();t.textContent='Added';t.classList.add('ok');setTimeout(()=>{t.textContent='Add to cart';t.classList.remove('ok')},1200);toast('Added to cart');const cb=$('#cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}
  if(t.dataset.inc){cart[t.dataset.inc]++;sv();rcart()}
  if(t.dataset.dec){if(--cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];sv();rcart()}});
 $('#cartBtn').onclick=()=>dr(true);$('#cx').onclick=$('#scrim').onclick=()=>dr(false);
@@ -367,6 +433,23 @@ function up(){const x=($('#qt').value.trim()||'YOUR BRAND').toUpperCase();
  const m=`Hello, I want custom branded tape.\n\nBranding text: ${x}\nTape size: ${$('#qs').value}\nTape colour: ${s.t[0]}\nPrint colour: ${s.k[0]}\nQuantity: ${$('#qq').value}\nDelivery location: ${$('#qc').value||'[Enter city / PIN code]'}\n\nI will share the logo or design file here.\n\nPlease share the pricing and delivery time.`;
  $('#send').href='https://wa.me/919820010537?text='+encodeURIComponent(m)}
 $('#form').addEventListener('input',up);$('#form').addEventListener('submit',e=>e.preventDefault());up();
+
+
+/* toast, menu, back-to-top, reviews */
+let tt;function toast(m){$('#tm').textContent=m;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),2600)}
+$('#tv').onclick=()=>{$('#toast').classList.remove('show');dr(true)};
+const hd=$('#hd'),mb=$('#menuBtn');
+mb.onclick=()=>{const o=hd.classList.toggle('mo');mb.setAttribute('aria-expanded',o);mb.innerHTML=o?'&#10005;':'&#9776;'};
+$('#nav').onclick=e=>{if(e.target.closest('a')){hd.classList.remove('mo');mb.innerHTML='&#9776;';mb.setAttribute('aria-expanded',false)}};
+const tp=$('#totop');addEventListener('scroll',()=>tp.classList.toggle('show',scrollY>700),{passive:true});
+tp.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* TODO: replace these with real customer reviews */
+const R=[
+ {t:'Write a real review here. Mention the product, delivery or print quality.',n:'Customer name',c:'Business, City'},
+ {t:'Write a real review here. Mention the product, delivery or print quality.',n:'Customer name',c:'Business, City'},
+ {t:'Write a real review here. Mention the product, delivery or print quality.',n:'Customer name',c:'Business, City'}];
+$('#rev').innerHTML=R.map(r=>`<figure class="rv"><div class="st" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>${r.t}</blockquote><figcaption><b>${r.n}</b>${r.c}</figcaption></figure>`).join('');
+document.querySelectorAll('#rev .rv').forEach(el=>el.classList.add('in'));
 
 /* hero parallax, reveal, counters */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
